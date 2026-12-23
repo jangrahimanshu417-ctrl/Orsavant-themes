@@ -1,0 +1,73 @@
+name: Unpack theme upload
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repo
+        uses: actions/checkout@v4
+
+      - name: Unpack every uploaded zip
+        run: |
+          shopt -s nullglob
+          zips=( *.zip )
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No zip at the top of the repo, nothing to unpack."
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            echo "Unpacking $z"
+            unzip -o "$z" -x '.github/*' -d .
+            git rm -q "$z"
+          done
+          # A zip that wrapped everything in one "gallery" folder: lift its contents to the top
+          if [ -f gallery/catalog.json ]; then
+            cp -r gallery/. .
+            rm -rf gallery
+          fi
+
+      - name: Check every theme file matches the list
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys
+          if not os.path.isfile("catalog.json"):
+              sys.exit("catalog.json is missing after unpacking. Nothing was changed.")
+          cat = json.load(open("catalog.json", encoding="utf-8"))
+          bad = []
+          for t in cat.get("themes", []):
+              f = t.get("file", "")
+              if not os.path.isfile(f):
+                  bad.append(f + " is missing"); continue
+              data = open(f, "rb").read()
+              if len(data) != t.get("size"):
+                  bad.append(f + " has the wrong size")
+              if hashlib.sha256(data).hexdigest() != t.get("sha256"):
+                  bad.append(f + " has the wrong fingerprint")
+              p = t.get("preview")
+              if p and not os.path.isfile(p):
+                  bad.append(p + " is missing")
+          if bad:
+              sys.exit("Not published, phones would refuse these:\n" + "\n".join(bad))
+          print("All %d themes match the list." % len(cat.get("themes", [])))
+          PY
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
+          else
+            git commit -m "Unpack theme upload"
+            git push
+          fi
