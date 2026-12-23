@@ -1,0 +1,57 @@
+# Orsavant themes
+
+The theme gallery the Orsavant app reads (Look & feel > Browse themes, or Treasury > Theme > More themes).
+The app downloads `catalog.json` only while the gallery is open, then a theme's file when you tap Get.
+Nothing about you is sent: these are plain public files.
+
+## Layout
+
+- `catalog.json`: the list (schema 1). Each entry: `id`, `name`, `blurb`, `version`, `minApp` (the oldest app
+  versionCode that can use it), `file`, `size` (bytes), `sha256`, `preview`, `dark`.
+- `themes/<id>.orstheme`: the theme pack (a zip with `theme.json` first, then its pictures, 8 MB at most).
+- `previews/<id>.webp`: a 600x800 preview shown in the gallery.
+
+The app checks every download's size and SHA-256 against the catalog, then validates the pack before installing it.
+If a file doesn't match, it isn't installed.
+
+## Add or update a theme
+
+1. Put the theme's art next to `build_packs.py` (a wide hero and a narrow, portrait hero, both `.webp`; a gold-card
+   pack also has its card texture).
+2. Add its `theme.json` dictionary to `build_packs.py` and append it to `PACKS`. To update an existing theme,
+   raise its `"version"`. Phones that have it (or have it built in) will then show **Update**.
+3. Run the script:
+
+       python3 build_packs.py --gallery gallery
+
+   This rebuilds `catalog.json` (sizes and fingerprints included), `themes/` and `previews/`.
+4. Upload the results to the repository on GitHub:
+   - Open the repo, then **Add file > Upload files**.
+   - Drag in `catalog.json`, `README.md` and the `themes` and `previews` folders (keep the folder names).
+   - Commit to `main`.
+
+Always upload `catalog.json` together with the files it lists. Its sizes and fingerprints must match the uploaded
+files exactly, or phones refuse the download.
+
+## Rules for a theme
+
+- `id`: lowercase letters, digits and dashes (2 to 40 characters). It must never be `ember`, `noir`, `ivory` or
+  `storybook`.
+- Pack `schema` 1. A pack that needs a newer app should set `minApp` to that app's versionCode.
+- `"dark": false` makes a light theme (dark words and status-bar icons). Since app 15 (v0.9.3) a hero may also set
+  `"opacity"` (0.2 to 1) to soften a busy picture, and `motes` may drift `"left"` or `"right"`; packs using them have
+  `minApp` 15.
+- Since app 16 (v0.9.5): hero `"fill": true` covers the whole screen; every hero melts away over a long eased fade
+  into the colour of its art's bottom rows (so paint the art's foot in the colour you want the page to continue in);
+  motion `"golddust"` (drifting gold dust with depth and glints); top-level `"heroCard": "gold"` makes Home's top card a
+  gold metal card, with an optional `"cardTexture"` picture (a brushed-gold texture with no words). Older apps ignore
+  these, so packs that rely on them have `minApp` 16.
+- Since app 19 (v0.9.7): top-level `"emblem"` names a small square picture (144 to 512 px, transparent) shown before
+  the theme's name in every theme list (a gem glyph when absent); `"golddust"` draws painted gold-dust sprites (gold-leaf
+  flakes that turn and glint, fine glitter, a few soft out-of-focus discs, rare star flashes) and takes `count` (phone),
+  `countWide` (unfolded), `bokeh`, `bokehWide`, `stars`, `flakeSize`, `speckSize`, `bokehSize`, `brightness`; `"glint"`
+  is a slow, edge-less breathing glow (no band of light sweeps across any more). A gold card texture should keep its
+  face plain (no logo or gem of its own) with a slightly darker footer band in its bottom ~18%: the app etches a small
+  Orsavant octagon and the wordmark top-left, the tagline top-right, net worth and three figures across the middle, and
+  the name and "Member since" on the footer band. Packs that rely on these have `minApp` 19.
+- Pictures: `.webp`, `.png` or `.jpg`, at most 4096 px on a side. The whole pack must be 8 MB or less.

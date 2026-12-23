@@ -1,0 +1,65 @@
+{
+ "schema": 1,
+ "themes": [
+  {
+   "id": "midnight-sapphire",
+   "name": "Midnight Sapphire",
+   "blurb": "Night sky, city lights, warm gold",
+   "version": 2,
+   "minApp": 16,
+   "file": "themes/midnight-sapphire.orstheme",
+   "size": 172419,
+   "sha256": "6c86af1380dfea240129323e5123a1c1f945c5e4ed403ab1c1360f1eb7e141a7",
+   "preview": "previews/midnight-sapphire.webp",
+   "dark": true
+  },
+  {
+   "id": "maharaja",
+   "name": "Maharaja",
+   "blurb": "Carved arch, lamplight, antique gold",
+   "version": 1,
+   "minApp": 13,
+   "file": "themes/maharaja.orstheme",
+   "size": 136522,
+   "sha256": "93ec16a8d3c9b6f28844065b79bad6ea6a1aa5722adad07ac766457121569544",
+   "preview": "previews/maharaja.webp",
+   "dark": true
+  },
+  {
+   "id": "thar-dusk",
+   "name": "Thar Dusk",
+   "blurb": "Desert dusk, crescent moon, saffron gold",
+   "version": 2,
+   "minApp": 15,
+   "file": "themes/thar-dusk.orstheme",
+   "size": 56081,
+   "sha256": "6a714792f7201d403bcddee93e4083507dde1d61e5809cc5e43b4fee38be686c",
+   "preview": "previews/thar-dusk.webp",
+   "dark": true
+  },
+  {
+   "id": "ivory-palace",
+   "name": "Ivory Palace",
+   "blurb": "Marble colonnade, morning light, fine gold",
+   "version": 2,
+   "minApp": 15,
+   "file": "themes/ivory-palace.orstheme",
+   "size": 232098,
+   "sha256": "56ef13bebd2fe43b3015ea228bb03cf6368d5125fd1d3f86dc8ed653b2342199",
+   "preview": "previews/ivory-palace.webp",
+   "dark": false
+  },
+  {
+   "id": "gilded-noir",
+   "name": "Gilded Noir",
+   "blurb": "Black silk, golden light, gold dust",
+   "version": 2,
+   "minApp": 19,
+   "file": "themes/gilded-noir.orstheme",
+   "size": 231212,
+   "sha256": "e79963ef719b9100bb6f2c686e3bc7b5f5358e70ddd41af329ac80f56ec0f9ee",
+   "preview": "previews/gilded-noir.webp",
+   "dark": true
+  }
+ ]
+}
