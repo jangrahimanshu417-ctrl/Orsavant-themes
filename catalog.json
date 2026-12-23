@@ -53,11 +53,11 @@
    "id": "gilded-noir",
    "name": "Gilded Noir",
    "blurb": "Black silk, golden light, gold dust",
-   "version": 2,
+   "version": 3,
    "minApp": 19,
    "file": "themes/gilded-noir.orstheme",
-   "size": 231212,
-   "sha256": "e79963ef719b9100bb6f2c686e3bc7b5f5358e70ddd41af329ac80f56ec0f9ee",
+   "size": 205762,
+   "sha256": "e86aa866a40038e39c4945ad7d76000ed827df5585e9cd2342fc12fb634e2dcf",
    "preview": "previews/gilded-noir.webp",
    "dark": true
   }
