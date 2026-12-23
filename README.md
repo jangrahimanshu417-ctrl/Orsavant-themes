@@ -54,4 +54,11 @@ files exactly, or phones refuse the download.
   face plain (no logo or gem of its own) with a slightly darker footer band in its bottom ~18%: the app etches a small
   Orsavant octagon and the wordmark top-left, the tagline top-right, net worth and three figures across the middle, and
   the name and "Member since" on the footer band. Packs that rely on these have `minApp` 19.
+- Since app 22 (v0.9.9): top-level `"rays"` — living streaks. The hero's streak light is cut into up to four vertical
+  band pictures (transparent `.webp`, light only), placed over the hero as shares of it:
+  `"rays": {"layers": [{"file": "rays-narrow1.webp", "x": 0, "y": 0, "w": 0.31, "h": 0.57}, ...], "layersWide": [...],
+  "period": [8, 14], "depth": 0.3, "drift": 6}` (`layers` for the narrow art, `layersWide` for the wide art). Bake the
+  hero with (1 - depth) of that light: each band then breathes between (1 - depth) and (1 + depth) of its light over its
+  own period and flows `drift` dp down, and with motion off the app shows exactly the full art. Packs using it have
+  `minApp` 22.
 - Pictures: `.webp`, `.png` or `.jpg`, at most 4096 px on a side. The whole pack must be 8 MB or less.
