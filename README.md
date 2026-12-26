@@ -24,7 +24,8 @@ If a file doesn't match, it isn't installed.
 
        python3 build_packs.py --gallery gallery
 
-   This rebuilds `catalog.json` (sizes and fingerprints included), `themes/` and `previews/`.
+   This rebuilds `catalog.json` (sizes and fingerprints included), `themes/` and `previews/`. Themes already in the
+   previous gallery are copied unchanged (same bytes, same fingerprints) unless you add `--rebuild-all`.
 4. Upload the results to the repository on GitHub:
    - Open the repo, then **Add file > Upload files**.
    - Drag in `catalog.json`, `README.md` and the `themes` and `previews` folders (keep the folder names).
@@ -61,4 +62,21 @@ files exactly, or phones refuse the download.
   hero with (1 - depth) of that light: each band then breathes between (1 - depth) and (1 + depth) of its light over its
   own period and flows `drift` dp down, and with motion off the app shows exactly the full art. Packs using it have
   `minApp` 22.
+- Since app 28 (v0.9.9.6): NIGHT MOTION (first used by Chandni). Every place is a share of the hero picture, with a
+  `…Narrow` twin for the portrait art (`xNarrow`, `spotsNarrow`, `regionsNarrow`, …):
+  - `"moon"`: tonight's real moon (the lunar phase from the date: lit on the right while waxing, on the left while
+    waning) at `x`, `y`, `radius` (a share of the picture width) in the art's moonlight glow; `glow` (how far the art's
+    glow reaches, in moon radii) is toned by `dim` on darker nights, in the `sky` colour; `halo`, `period`,
+    `earthshine`, `seas`, `tilt`, `color`, `shade`, `haloColor`, `earthshineColor`. A new moon leaves only a faint halo.
+  - `"waterShimmer"`: `count` glints in the moonlight path on the water (`x` its centre, `width` its half-width at the
+    foot, `band` [y0, y1]), as bright as tonight's moon.
+  - `"fireflies"`: `count` warm points wandering and pulsing in `regions` [[x0, y0, x1, y1], …]; `size` (dp), `speed`.
+  - `"drift"`: every `everySec` [25, 60] seconds one blossom leaves a painted flower at `spots` [[x, y], …], falls at
+    `fall` dp/s to the `water` line (+ up to `depth`) and fades with a ripple; `size` is its width.
+  - `"diyas"`: flickering lamp flames at `spots` [[x, y, size], …] and soft shimmers at `reflections`; `size`, `strength`.
+  - `"starlight"`: the art's own painted stars at `spots` [[x, y, size], …] twinkle (no star lands on leaves or roofs).
+  - hero `"focusXWide"` crops the wide picture sideways on its own (`focusX` when absent), so the wide art can be
+    framed for the unfolded screen and the portrait art for the cover screen. A moon pack's disc is drawn over the
+    veil (the veil still shades the art and the moon's halo, so words read while the moon shows at full strength).
+  Older apps drop these types (the hero shows still). Packs that rely on them have `minApp` 28.
 - Pictures: `.webp`, `.png` or `.jpg`, at most 4096 px on a side. The whole pack must be 8 MB or less.

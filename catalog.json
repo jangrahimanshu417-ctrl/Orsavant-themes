@@ -2,6 +2,18 @@
  "schema": 1,
  "themes": [
   {
+   "id": "chandni",
+   "name": "Chandni",
+   "blurb": "Moonlit lake, lotus, tonight's moon",
+   "version": 1,
+   "minApp": 28,
+   "file": "themes/chandni.orstheme",
+   "size": 575666,
+   "sha256": "f26a72469f7214071f51352364b499640e76af7f24e80909b8d7368119c4f1f2",
+   "preview": "previews/chandni.webp",
+   "dark": true
+  },
+  {
    "id": "midnight-sapphire",
    "name": "Midnight Sapphire",
    "blurb": "Night sky, city lights, warm gold",
