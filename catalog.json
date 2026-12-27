@@ -2,6 +2,42 @@
  "schema": 1,
  "themes": [
   {
+   "id": "pietra-dura",
+   "name": "Pietra Dura",
+   "blurb": "Makrana marble, inlaid stone, gold",
+   "version": 1,
+   "minApp": 31,
+   "file": "themes/pietra-dura.orstheme",
+   "size": 537435,
+   "sha256": "21370e8fed70d61812428c7ef1eaeb2d0a13cd058f23b2f909327bf331c8247b",
+   "preview": "previews/pietra-dura.webp",
+   "dark": false
+  },
+  {
+   "id": "bidri",
+   "name": "Bidri",
+   "blurb": "Velvet black, hand-inlaid silver",
+   "version": 1,
+   "minApp": 31,
+   "file": "themes/bidri.orstheme",
+   "size": 935213,
+   "sha256": "ce963571ec7ab23ba68f60b8f272cd776f1d38b445ce5a2fd5bfb63d6832b969",
+   "preview": "previews/bidri.webp",
+   "dark": true
+  },
+  {
+   "id": "guilloche",
+   "name": "Guilloch\u00e9",
+   "blurb": "Grand-feu enamel, engraved, rose gold",
+   "version": 1,
+   "minApp": 31,
+   "file": "themes/guilloche.orstheme",
+   "size": 590410,
+   "sha256": "babd4544aada26cb32f0b8155bea3d07cb706f9a28272148e383b08762a670e4",
+   "preview": "previews/guilloche.webp",
+   "dark": true
+  },
+  {
    "id": "chandni",
    "name": "Chandni",
    "blurb": "Moonlit lake, lotus, tonight's moon",

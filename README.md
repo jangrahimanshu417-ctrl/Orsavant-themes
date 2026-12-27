@@ -79,4 +79,19 @@ files exactly, or phones refuse the download.
     framed for the unfolded screen and the portrait art for the cover screen. A moon pack's disc is drawn over the
     veil (the veil still shades the art and the moon's halo, so words read while the moon shows at full strength).
   Older apps drop these types (the hero shows still). Packs that rely on them have `minApp` 28.
+- Since app 31 (v0.9.9.9): SKY & WEATHER MOTION (first used by Himalaya Dawn, Monsoon and Aurora). Places are shares of
+  the hero picture with `…Narrow` twins:
+  - `"aurora"`: up to three curtains of light (`count`) breathing and rippling in `band` [y0, y1] (`color`, `color2`,
+    `color3`, `strength`, `speed`, `period`, `height`), mirrored in a still lake below `mirror` (`reflection`).
+  - `"mist"`: soft fog banks drifting sideways through `bands` [[x0, y0, x1, y1], …] (`speed`, `strength`, `color`).
+  - `"snowglint"`: rare sparkles on the snow at `spots` [[x, y, size], …] (`size` dp, `color`) and an alpenglow
+    breathing over `glow` [[x0, y0, x1, y1]] (`glowColor`, `glowStrength`, `period`).
+  - `"rain"`: fine slanted rain over the whole screen (`count`, `countWide`, `angle`, `speed`, `length`, `strength`,
+    `color`) and rain rings on the water `band` [y0, y1] (`rings`, `ring`, `ringStrength`, `ringColor`).
+  - `"droplets"`: a few glass droplets resting on the screen (`count`, `size` [min, max] dp, `color`, `tint`); every
+    `everySec` [min, max] seconds one runs down and forms again.
+  Palette keys `chartUsual` (the dashed "usual / last period" line), `chartIn` (money in), `chartOut` (money out) and
+  `chartHeat` (heat cells) name the chart roles; `chart` is the categorical list in order (keep every colour at least
+  3:1 on the card and the first five apart for colour-blind eyes). Older apps drop these motion types and keys. Packs
+  that rely on them have `minApp` 31.
 - Pictures: `.webp`, `.png` or `.jpg`, at most 4096 px on a side. The whole pack must be 8 MB or less.
