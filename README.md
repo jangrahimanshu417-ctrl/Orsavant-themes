@@ -79,19 +79,22 @@ files exactly, or phones refuse the download.
     framed for the unfolded screen and the portrait art for the cover screen. A moon pack's disc is drawn over the
     veil (the veil still shades the art and the moon's halo, so words read while the moon shows at full strength).
   Older apps drop these types (the hero shows still). Packs that rely on them have `minApp` 28.
-- Since app 31 (v0.9.9.9): SKY & WEATHER MOTION (first used by Himalaya Dawn, Monsoon and Aurora). Places are shares of
-  the hero picture with `…Narrow` twins:
-  - `"aurora"`: up to three curtains of light (`count`) breathing and rippling in `band` [y0, y1] (`color`, `color2`,
-    `color3`, `strength`, `speed`, `period`, `height`), mirrored in a still lake below `mirror` (`reflection`).
-  - `"mist"`: soft fog banks drifting sideways through `bands` [[x0, y0, x1, y1], …] (`speed`, `strength`, `color`).
-  - `"snowglint"`: rare sparkles on the snow at `spots` [[x, y, size], …] (`size` dp, `color`) and an alpenglow
-    breathing over `glow` [[x0, y0, x1, y1]] (`glowColor`, `glowStrength`, `period`).
-  - `"rain"`: fine slanted rain over the whole screen (`count`, `countWide`, `angle`, `speed`, `length`, `strength`,
-    `color`) and rain rings on the water `band` [y0, y1] (`rings`, `ring`, `ringStrength`, `ringColor`).
-  - `"droplets"`: a few glass droplets resting on the screen (`count`, `size` [min, max] dp, `color`, `tint`); every
-    `everySec` [min, max] seconds one runs down and forms again.
-  Palette keys `chartUsual` (the dashed "usual / last period" line), `chartIn` (money in), `chartOut` (money out) and
-  `chartHeat` (heat cells) name the chart roles; `chart` is the categorical list in order (keep every colour at least
-  3:1 on the card and the first five apart for colour-blind eyes). Older apps drop these motion types and keys. Packs
-  that rely on them have `minApp` 31.
+- Since app 32 (v1.0): MAGIC (the 1.0 collection). Places are shares of the hero picture with `…Narrow` twins:
+  - `"watered"`: a soft light rolling along `path` [[x0, y0], [x1, y1]] and back over `period` seconds (`width`,
+    `length` as shares of the picture's diagonal, `strength`, `color`, `blend`); the `vine` [x0, y0, x1, y1] warms in
+    `vineColor` (`vineStrength`) as the light passes.
+  - `"lattice"`: sunlight through a stone lattice that follows the phone's real time of day (cool morning, plain day,
+    golden evening, dim silver moonlight at night; `grade` sets how strongly the art is graded): a patch of sun moving
+    across the `floor` [y0, y1] with the hour from the window side `fromX`, a star lattice of light inside it (`cell`
+    dp, `strength`) drifting slowly, `beams` [[x0, y0, x1, y1], …] (window to floor; `beamWidth`, `beamStrength`)
+    breathing, and `motes` dust specks floating in them. `hour` (0–24) pins the time (previews).
+  - `"leaffall"`: every `everySec` [min, max] seconds one gold ginkgo leaf leaves one of `spots` [[x, y, size], …],
+    falls `fall` of the picture's height over `seconds`, fluttering and turning (`size` dp, `color`, `shade`).
+  - `"numberMagic"`: how Home's main amount greets a change — `"style": "glint"` (the digits turn polished silver and
+    a glint runs along them; `color`, `shade`) or `"inlay"` (a thin `color` line inlays itself under the amount when
+    a record is added, then rests as a hairline).
+  - `"golddust"` takes `"direction": "down"` (drifting down and settling). Every gold dust is stirred by scrolling.
+  Older apps drop these types (the hero shows still). Packs that rely on them have `minApp` 32. Since 1.0 the app
+  offers only its collection (Bidri, Koftgari, Urushi, Jaali, Noir & Or, Gilded Noir, Chandni); a gallery theme with a
+  retired id is never shown.
 - Pictures: `.webp`, `.png` or `.jpg`, at most 4096 px on a side. The whole pack must be 8 MB or less.
